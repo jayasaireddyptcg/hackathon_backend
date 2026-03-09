@@ -9,6 +9,11 @@ from app.models import user
 from app.models import patient
 from app.models import encounter
 from app.models import note
+from app.models import coding
+from app.models import discharge
+from app.models import discharge_summary
+from app.models import prior_auth
+from app.models import audit_log
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config

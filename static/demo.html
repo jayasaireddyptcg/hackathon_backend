@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaidya — Clinical Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sidebar:#0c1a2e;
+  --sidebar-hover:rgba(255,255,255,.06);
+  --sidebar-active:rgba(59,130,246,.18);
+  --sidebar-active-border:#3b82f6;
+  --bg:#f0f4f8;
+  --white:#ffffff;
+  --surface:#ffffff;
+  --card-border:#e2e8f0;
+  --primary:#2563eb;
+  --primary-dark:#1d4ed8;
+  --primary-light:#eff6ff;
+  --teal:#0891b2;
+  --teal-light:#ecfeff;
+  --green:#059669;
+  --green-light:#ecfdf5;
+  --amber:#d97706;
+  --amber-light:#fffbeb;
+  --red:#dc2626;
+  --red-light:#fef2f2;
+  --purple:#7c3aed;
+  --purple-light:#f5f3ff;
+  --text:#0f172a;
+  --text-muted:#64748b;
+  --text-faint:#94a3b8;
+  --border:#e2e8f0;
+  --border-dark:#cbd5e1;
+  --shadow-xs:0 1px 2px rgba(0,0,0,.05);
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:0 4px 6px rgba(0,0,0,.06),0 2px 4px rgba(0,0,0,.05);
+  --shadow-lg:0 10px 25px rgba(0,0,0,.1),0 4px 10px rgba(0,0,0,.05);
+}
+html,body{height:100%;font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:14px;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+
+/* LOGIN */
+#login-screen{position:fixed;inset:0;z-index:200;display:flex;background:var(--bg)}
+.login-left{flex:1;background:var(--sidebar);display:flex;flex-direction:column;justify-content:space-between;padding:48px 56px;overflow:hidden;position:relative}
+.login-left::before{content:'';position:absolute;top:-120px;right:-120px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.25) 0%,transparent 70%);pointer-events:none}
+.login-left::after{content:'';position:absolute;bottom:-80px;left:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(8,145,178,.2) 0%,transparent 70%);pointer-events:none}
+.ll-brand{position:relative;z-index:1}
+.ll-logo{display:flex;align-items:center;gap:14px;margin-bottom:64px}
+.ll-icon{width:44px;height:44px;background:linear-gradient(135deg,#3b82f6,#0891b2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 15px rgba(59,130,246,.4)}
+.ll-name{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.ll-name span{color:#60a5fa}
+.ll-headline{font-size:36px;font-weight:800;color:#fff;line-height:1.2;letter-spacing:-.5px;margin-bottom:16px}
+.ll-headline em{font-style:normal;color:#60a5fa}
+.ll-desc{color:#94a3b8;font-size:15px;line-height:1.7;max-width:380px}
+.ll-features{display:flex;flex-direction:column;gap:14px;margin-top:40px;position:relative;z-index:1}
+.ll-feat{display:flex;align-items:flex-start;gap:12px}
+.ll-feat-icon{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ll-feat-text{font-size:13px;color:#94a3b8;line-height:1.5}
+.ll-feat-text strong{color:#cbd5e1;display:block;margin-bottom:1px}
+.ll-bottom{position:relative;z-index:1;color:#475569;font-size:12px}
+.login-right{width:480px;display:flex;align-items:center;justify-content:center;padding:48px 56px;background:var(--white)}
+.lform{width:100%}
+.lform-title{font-size:26px;font-weight:800;color:var(--text);margin-bottom:6px;letter-spacing:-.5px}
+.lform-sub{color:var(--text-muted);font-size:14px;margin-bottom:32px}
+.quick-logins{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.ql-btn{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);cursor:pointer;transition:.15s;font-family:inherit;width:100%;text-align:left}
+.ql-btn:hover{border-color:var(--primary);background:var(--primary-light)}
+.ql-avatar{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ql-avatar.doc{background:linear-gradient(135deg,#dbeafe,#bfdbfe)}
+.ql-avatar.adm{background:linear-gradient(135deg,#f3e8ff,#e9d5ff)}
+.ql-info{flex:1}
+.ql-name{font-size:13px;font-weight:600;color:var(--text)}
+.ql-role{font-size:11px;color:var(--text-muted)}
+.ql-arrow{color:var(--text-faint);font-size:16px;transition:.15s}
+.ql-btn:hover .ql-arrow{color:var(--primary);transform:translateX(3px)}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text-faint);font-size:12px;font-weight:500}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:11.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;padding:10px 13px;outline:none;transition:.15s;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);background:var(--white);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+input::placeholder{color:var(--text-faint)}
+textarea{resize:vertical;min-height:80px}
+select option{background:var(--white)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 20px;border-radius:8px;border:none;font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit;line-height:1;letter-spacing:-.1px;white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 1px 3px rgba(37,99,235,.3)}
+.btn-primary:hover:not(:disabled){background:var(--primary-dark);box-shadow:0 3px 8px rgba(37,99,235,.35)}
+.btn-secondary{background:var(--white);color:var(--text);border:1.5px solid var(--border)}
+.btn-secondary:hover:not(:disabled){border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover:not(:disabled){filter:brightness(1.08)}
+.btn-danger{background:var(--red-light);color:var(--red);border:1.5px solid rgba(220,38,38,.2)}
+.btn-danger:hover:not(:disabled){background:#fee2e2}
+.btn-ghost{background:transparent;color:var(--text-muted);border:1.5px solid transparent}
+.btn-ghost:hover{background:var(--bg);color:var(--text);border-color:var(--border)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-w{width:100%}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+
+/* SHELL */
+#app{display:none;height:100vh;flex-direction:column;overflow:hidden}
+#app.on{display:flex}
+.topbar{height:56px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:20px;flex-shrink:0;box-shadow:var(--shadow-xs)}
+.topbar-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;padding-right:20px;border-right:1px solid var(--border)}
+.tb-icon{width:30px;height:30px;background:linear-gradient(135deg,#3b82f6,#0891b2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.tb-name{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-.4px}
+.tb-name span{color:var(--primary)}
+.topbar-breadcrumb{flex:1;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted)}
+.topbar-breadcrumb .page-title{font-weight:600;color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.user-chip{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;border:1.5px solid var(--border);border-radius:50px;background:var(--bg)}
+.user-chip-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#0891b2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.user-chip-name{font-size:12.5px;font-weight:600;color:var(--text)}
+.user-chip-role{font-size:10.5px;color:var(--text-muted);text-transform:capitalize}
+.ist-pill{font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:4px 10px;border-radius:20px;font-weight:600}
+
+/* LAYOUT */
+.shell-body{display:flex;flex:1;overflow:hidden}
+.sidebar{width:232px;flex-shrink:0;background:var(--sidebar);display:flex;flex-direction:column;overflow-y:auto}
+.sidebar-section{padding:8px 12px}
+.sidebar-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#475569;padding:16px 8px 6px;display:block}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;color:#94a3b8;font-size:13px;font-weight:500;border-left:2px solid transparent;transition:.12s;user-select:none;margin-bottom:1px}
+.nav-item:hover{background:var(--sidebar-hover);color:#cbd5e1}
+.nav-item.active{background:var(--sidebar-active);color:#93c5fd;border-left-color:var(--sidebar-active-border)}
+.nav-item .ni{font-size:15px;width:20px;text-align:center;flex-shrink:0;opacity:.85}
+.sidebar-spacer{flex:1}
+.sidebar-footer{padding:12px;border-top:1px solid rgba(255,255,255,.06)}
+.sidebar-footer-user{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:8px}
+.sfu-avatar{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#0891b2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.sfu-name{font-size:12.5px;font-weight:600;color:#e2e8f0;line-height:1.3}
+.sfu-role{font-size:10.5px;color:#64748b;text-transform:capitalize}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:28px 32px;background:var(--bg)}
+.pnl{display:none}.pnl.active{display:block}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px}
+.page-h1{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.4px}
+.page-desc{font-size:13px;color:var(--text-muted);margin-top:3px}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--white);border:1px solid var(--card-border);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow)}
+.stat-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:10px}
+.stat-row{display:flex;align-items:flex-end;justify-content:space-between}
+.stat-value{font-size:32px;font-weight:800;color:var(--text);letter-spacing:-1px;line-height:1}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.stat-icon.blue{background:var(--primary-light)}.stat-icon.teal{background:var(--teal-light)}
+.stat-icon.green{background:var(--green-light)}.stat-icon.amber{background:var(--amber-light)}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--card-border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.card-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:13.5px;font-weight:700;color:var(--text)}
+.card-subtitle{font-size:12px;color:var(--text-muted);margin-top:1px}
+.card-body{padding:20px}
+.card-body.p0{padding:0}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead{background:#f8fafc}
+th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:10px 16px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:12px 16px;font-size:13px;border-bottom:1px solid #f1f5f9;color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fafbfc}
+.td-muted{color:var(--text-muted);font-size:12px}
+.td-mono{font-family:'SF Mono',Consolas,monospace;font-size:12px;color:var(--text-muted)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.badge-pending{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.badge-review{background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe}
+.badge-approved{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+.badge-failed{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+.badge-completed{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+.badge-scheduled{background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe}
+.badge-finalized{background:#ede9fe;color:#4c1d95;border:1px solid #ddd6fe}
+.badge-role-doctor{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.badge-role-admin{background:#f5f3ff;color:#4c1d95;border:1px solid #ddd6fe}
+.badge-role-nurse{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+.badge-role-biller{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+
+/* LAYOUTS */
+.panel-split{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+.panel-split-wide{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}
+
+/* SOAP */
+.soap-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+.soap-card{border-radius:10px;padding:16px 18px;border-left:3px solid;animation:fadeUp .3s ease both}
+.soap-card:nth-child(2){animation-delay:.06s}.soap-card:nth-child(3){animation-delay:.12s}.soap-card:nth-child(4){animation-delay:.18s}
+.soap-card.S{background:#eff6ff;border-color:#3b82f6}
+.soap-card.O{background:#f0fdf4;border-color:#22c55e}
+.soap-card.A{background:#f5f3ff;border-color:#8b5cf6}
+.soap-card.P{background:#fff7ed;border-color:#f59e0b}
+.soap-card-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
+.soap-card.S .soap-card-label{color:#2563eb}.soap-card.O .soap-card-label{color:#16a34a}
+.soap-card.A .soap-card-label{color:#7c3aed}.soap-card.P .soap-card-label{color:#d97706}
+.soap-card p{font-size:13px;line-height:1.75;color:var(--text)}
+
+/* CODES */
+.code-grid{display:flex;flex-wrap:wrap;gap:9px}
+.code-chip{border-radius:8px;padding:9px 13px;border:1px solid;display:flex;flex-direction:column;gap:3px}
+.code-chip.icd{background:#eff6ff;border-color:#bfdbfe}
+.code-chip.cpt{background:#f0fdf4;border-color:#bbf7d0}
+.code-chip .chip-code{font-family:'SF Mono',Consolas,monospace;font-size:13px;font-weight:700}
+.code-chip.icd .chip-code{color:#1d4ed8}.code-chip.cpt .chip-code{color:#15803d}
+.code-chip .chip-desc{font-size:11.5px;color:var(--text-muted)}
+
+/* DISCHARGE / LETTER */
+.info-grid{display:grid;gap:14px;margin-bottom:16px}
+.info-item label{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--text-muted);display:block;margin-bottom:4px}
+.info-item span{font-size:14px;font-weight:600;color:var(--text)}
+.section-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:8px;margin-top:16px;display:block;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.section-lbl:first-of-type{margin-top:4px}
+.section-text{font-size:13.5px;line-height:1.8;color:var(--text)}
+.letter-body{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:24px 28px;font-size:13.5px;line-height:1.9;color:var(--text);white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif;max-height:480px;overflow-y:auto}
+
+/* STATES */
+.loading-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 32px;gap:16px}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .65s linear infinite}
+.loading-msg{text-align:center;color:var(--text-muted);font-size:13px;line-height:1.7}
+.loading-msg strong{color:var(--primary);display:block;font-size:12px;margin-top:4px}
+.empty-state{text-align:center;padding:48px 32px;color:var(--text-muted)}
+.empty-state .ei{font-size:40px;margin-bottom:12px;opacity:.6}
+.empty-state p{font-size:13px;line-height:1.7}
+
+/* TOAST */
+#toast-container{position:fixed;top:16px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:9999;pointer-events:none}
+.toast{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px 16px;min-width:280px;max-width:380px;box-shadow:var(--shadow-lg);display:flex;align-items:flex-start;gap:10px;animation:slideIn .2s ease;pointer-events:all}
+.toast-text{flex:1;font-size:13px;color:var(--text);line-height:1.5}
+.toast.ok{border-left:3px solid var(--green)}.toast.err{border-left:3px solid var(--red)}.toast.info{border-left:3px solid var(--primary)}
+
+/* ANIMATIONS */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+
+/* UTILS */
+.text-muted{color:var(--text-muted)}.text-bold{font-weight:600}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.separator{color:var(--text-faint);margin:0 4px}
+.note-meta{font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:6px}
+.info-box{border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.6}
+.info-box.blue{background:var(--primary-light);border:1px solid #bfdbfe;color:#1e40af}
+</style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-left">
+    <div class="ll-brand">
+      <div class="ll-logo">
+        <div class="ll-icon">⚕</div>
+        <div class="ll-name">Vaidya<span>AI</span></div>
+      </div>
+      <div class="ll-headline">Clinical Intelligence<br><em>for Modern Medicine</em></div>
+      <div class="ll-desc">An AI-powered clinical documentation platform that transforms free-text clinical narratives into structured SOAP notes, ICD-10/CPT codes, discharge summaries, and insurance authorization letters — in seconds.</div>
+      <div class="ll-features">
+        <div class="ll-feat"><div class="ll-feat-icon">🧠</div><div class="ll-feat-text"><strong>AI-Generated SOAP Notes</strong>Converts unstructured clinical text into precise structured notes automatically</div></div>
+        <div class="ll-feat"><div class="ll-feat-icon">🔬</div><div class="ll-feat-text"><strong>Automated Medical Coding</strong>Suggests accurate ICD-10 and CPT codes instantly from clinical assessments</div></div>
+        <div class="ll-feat"><div class="ll-feat-icon">📋</div><div class="ll-feat-text"><strong>Discharge &amp; Prior Auth</strong>Generates complete documentation for hospital discharge and insurance authorization</div></div>
+      </div>
+    </div>
+    <div class="ll-bottom">© 2026 Vaidya Technologies Pvt. Ltd. · All rights reserved</div>
+  </div>
+  <div class="login-right">
+    <div class="lform">
+      <div class="lform-title">Sign in to Vaidya</div>
+      <div class="lform-sub">Access your clinical workspace</div>
+      <div class="quick-logins">
+        <button class="ql-btn" onclick="ql('doctor@medai.com','doctor123')">
+          <div class="ql-avatar doc">🩺</div>
+          <div class="ql-info"><div class="ql-name">Dr. Demo Physician</div><div class="ql-role">Doctor · demo account</div></div>
+          <div class="ql-arrow">→</div>
+        </button>
+        <button class="ql-btn" onclick="ql('admin@medai.com','admin123')">
+          <div class="ql-avatar adm">⚙️</div>
+          <div class="ql-info"><div class="ql-name">Platform Administrator</div><div class="ql-role">Admin · demo account</div></div>
+          <div class="ql-arrow">→</div>
+        </button>
+      </div>
+      <div class="divider">or sign in manually</div>
+      <div class="fld"><label>Email address</label><input id="le" type="email" placeholder="you@hospital.com"></div>
+      <div class="fld"><label>Password</label><input id="lp" type="password" placeholder="••••••••"></div>
+      <button class="btn btn-primary btn-w mt8" id="lbtn" onclick="doLogin()">Sign In to Vaidya →</button>
+      <div style="margin-top:20px;font-size:12px;color:var(--text-faint);text-align:center">Secured with AES-256 encryption · HIPAA-aligned architecture</div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="tb-icon">⚕</div>
+      <div class="tb-name">Vaidya<span>AI</span></div>
+    </div>
+    <div class="topbar-breadcrumb">
+      <span class="text-muted">Clinical Platform</span>
+      <span class="separator">›</span>
+      <span class="page-title" id="topbar-page">Dashboard</span>
+    </div>
+    <div class="topbar-right">
+      <div class="ist-pill">🇮🇳 IST</div>
+      <div class="user-chip">
+        <div class="user-chip-avatar" id="uav">D</div>
+        <div><div class="user-chip-name" id="uname">Demo</div><div class="user-chip-role" id="urole">doctor</div></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="shell-body">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <span class="sidebar-label">Clinical</span>
+        <div class="nav-item active" data-p="dashboard" onclick="show('dashboard','Dashboard',this)"><span class="ni">📊</span> Dashboard</div>
+        <div class="nav-item" data-p="patients" onclick="show('patients','Patients',this)"><span class="ni">👤</span> Patients</div>
+        <div class="nav-item" data-p="notes" onclick="show('notes','SOAP Notes',this)"><span class="ni">🧠</span> SOAP Notes</div>
+        <div class="nav-item" data-p="coding" onclick="show('coding','Medical Coding',this)"><span class="ni">🔬</span> Medical Coding</div>
+        <div class="nav-item" data-p="discharge" onclick="show('discharge','Discharge Summary',this)"><span class="ni">📄</span> Discharge</div>
+        <div class="nav-item" data-p="priorauth" onclick="show('priorauth','Prior Authorization',this)"><span class="ni">📝</span> Prior Auth</div>
+      </div>
+      <div class="sidebar-section adm-only" style="display:none">
+        <span class="sidebar-label">Administration</span>
+        <div class="nav-item" data-p="admin" onclick="show('admin','Admin Portal',this)"><span class="ni">⚙️</span> Admin Portal</div>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-user">
+          <div class="sfu-avatar" id="sfu-av">D</div>
+          <div><div class="sfu-name" id="sfu-name">Demo</div><div class="sfu-role" id="sfu-role">doctor</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div id="pnl-dashboard" class="pnl active">
+        <div class="page-header">
+          <div><div class="page-h1">Welcome back</div><div class="page-desc">Clinical activity overview</div></div>
+          <button class="btn btn-secondary btn-sm" onclick="loadDash()">↻ Refresh</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Total Patients</div><div class="stat-row"><div class="stat-value" id="dsp">—</div><div class="stat-icon blue">👤</div></div></div>
+          <div class="stat-card"><div class="stat-label">Encounters (30d)</div><div class="stat-row"><div class="stat-value" id="dse">—</div><div class="stat-icon teal">🗂</div></div></div>
+          <div class="stat-card"><div class="stat-label">Total Notes</div><div class="stat-row"><div class="stat-value" id="dsn">—</div><div class="stat-icon green">📋</div></div></div>
+          <div class="stat-card"><div class="stat-label">Approval Rate</div><div class="stat-row"><div class="stat-value" id="dsa">—</div><div class="stat-icon amber">✅</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Recent Clinical Notes</div><div class="card-subtitle">Latest AI-generated documentation</div></div></div>
+          <div class="card-body p0" id="dash-notes"><div class="loading-state"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- PATIENTS -->
+      <div id="pnl-patients" class="pnl">
+        <div class="page-header">
+          <div><div class="page-h1">Patient Registry</div><div class="page-desc">Register and manage patient records</div></div>
+        </div>
+        <div class="panel-split">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Register New Patient</div></div>
+            <div class="card-body">
+              <div class="row2">
+                <div class="fld"><label>First Name</label><input id="pf" placeholder="e.g. Priya"></div>
+                <div class="fld"><label>Last Name</label><input id="pl" placeholder="e.g. Sharma"></div>
+              </div>
+              <div class="fld"><label>MRN (Medical Record No.)</label><input id="pm" placeholder="MRN-2026-001"></div>
+              <div class="row2">
+                <div class="fld"><label>Gender</label><select id="pg"><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
+                <div class="fld"><label>Date of Birth</label><input type="date" id="pd" value="1985-03-15"></div>
+              </div>
+              <div class="row2">
+                <div class="fld"><label>Phone</label><input id="pph" placeholder="+91 98765 43210"></div>
+                <div class="fld"><label>Email</label><input id="pe" placeholder="patient@example.com"></div>
+              </div>
+              <button class="btn btn-primary btn-w mt8" onclick="createPatient()">+ Register Patient</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div><div class="card-title">All Patients</div><div class="card-subtitle" id="pat-count">Loading…</div></div>
+              <button class="btn btn-secondary btn-sm" onclick="loadPatients()">↻ Refresh</button>
+            </div>
+            <div class="card-body p0 tbl-wrap" id="pat-list"><div class="loading-state"><div class="spinner"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOAP NOTES -->
+      <div id="pnl-notes" class="pnl">
+        <div class="page-header">
+          <div><div class="page-h1">AI SOAP Notes</div><div class="page-desc">Generate structured clinical documentation — typically completes in 10–15 seconds</div></div>
+        </div>
+        <div class="panel-split-wide">
+          <div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">Generate New Note</div></div>
+              <div class="card-body">
+                <div class="fld"><label>Encounter</label><select id="nenc"><option value="">— Select encounter —</option></select></div>
+                <div class="fld">
+                  <label>Clinical narrative / free text</label>
+                  <textarea id="ntxt" rows="10" placeholder="Describe the encounter in plain language. Example:&#10;&#10;Patient is a 38-year-old female presenting with 3-day history of sore throat, fever of 101.5°F, and mild difficulty swallowing. No cough. Tonsils enlarged with exudate. Rapid strep test positive. No known drug allergies. History of mild hypertension, on amlodipine 5mg daily."></textarea>
+                </div>
+                <button class="btn btn-primary btn-w" id="nsub" onclick="createNote()">🧠 Generate SOAP Note with AI</button>
+              </div>
+            </div>
+            <div class="card mt16">
+              <div class="card-header"><div class="card-title">Quick Encounter</div></div>
+              <div class="card-body">
+                <div class="fld"><label>Patient</label><select id="epat"><option value="">— Select patient —</option></select></div>
+                <div class="row2">
+                  <div class="fld"><label>Encounter Type</label>
+                    <select id="etype"><option value="outpatient">Outpatient</option><option value="inpatient">Inpatient</option><option value="telehealth">Telehealth</option><option value="emergency">Emergency</option></select>
+                  </div>
+                  <div class="fld" style="display:flex;align-items:flex-end">
+                    <button class="btn btn-secondary btn-w" onclick="quickEnc()">Create Encounter →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div><div class="card-title">SOAP Output</div><div class="card-subtitle">Structured clinical note</div></div>
+                <span id="note-status-badge"></span>
+              </div>
+              <div class="card-body" id="soap-out">
+                <div class="empty-state"><div class="ei">🧠</div><p>Submit a clinical narrative to generate<br>an AI-structured SOAP note</p></div>
+              </div>
+            </div>
+            <div class="card mt16" id="code-inline-card" style="display:none">
+              <div class="card-header"><div class="card-title">AI Coding Suggestions</div><div class="card-subtitle" style="font-size:11px">ICD-10 · CPT — auto-generated from assessment</div></div>
+              <div class="card-body" id="code-inline-out"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card mt24">
+          <div class="card-header">
+            <div><div class="card-title">All Notes</div><div class="card-subtitle" id="notes-count">Your clinical notes</div></div>
+            <button class="btn btn-secondary btn-sm" onclick="loadNotes()">↻ Refresh</button>
+          </div>
+          <div class="card-body p0 tbl-wrap" id="notes-list"><div class="loading-state"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- CODING -->
+      <div id="pnl-coding" class="pnl">
+        <div class="page-header">
+          <div><div class="page-h1">Medical Coding</div><div class="page-desc">AI-suggested ICD-10 diagnosis and CPT procedure codes per encounter</div></div>
+        </div>
+        <div class="panel-split">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Select Encounter</div></div>
+            <div class="card-body">
+              <div class="fld"><label>Encounter</label><select id="cenc" onchange="lookupCode()"><option value="">— Select —</option></select></div>
+              <div style="margin:12px 0;text-align:center;font-size:12px;color:var(--text-faint)">— or paste encounter ID directly —</div>
+              <div class="fld"><label>Encounter ID</label><input id="cid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div>
+              <button class="btn btn-primary btn-w mt8" onclick="lookupCodeAny()">Look Up Coding Results</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Coding Results</div><div class="card-subtitle">AI-suggested medical billing codes</div></div></div>
+            <div class="card-body" id="code-out">
+              <div class="empty-state"><div class="ei">🔬</div><p>Select an encounter to view<br>AI-suggested ICD-10 &amp; CPT codes</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISCHARGE -->
+      <div id="pnl-discharge" class="pnl">
+        <div class="page-header">
+          <div><div class="page-h1">Discharge Summary</div><div class="page-desc">AI-generated hospital discharge documentation</div></div>
+        </div>
+        <div class="panel-split">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Generate Summary</div></div>
+            <div class="card-body">
+              <div class="fld"><label>Encounter</label><select id="denc"><option value="">— Select encounter —</option></select></div>
+              <div class="info-box blue mt12">
+                <strong>ℹ AI uses SOAP notes</strong> from this encounter to generate a complete discharge summary including diagnosis, hospital course, and patient instructions.
+              </div>
+              <button class="btn btn-teal btn-w mt16" onclick="genDischarge()">Generate Discharge Summary</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Summary Output</div></div></div>
+            <div class="card-body" id="dis-out">
+              <div class="empty-state"><div class="ei">📄</div><p>Select an encounter, then generate<br>an AI-written discharge summary</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIOR AUTH -->
+      <div id="pnl-priorauth" class="pnl">
+        <div class="page-header">
+          <div><div class="page-h1">Prior Authorization</div><div class="page-desc">AI-generated insurance authorization letters for medical procedures</div></div>
+        </div>
+        <div class="panel-split-wide">
+          <div class="card">
+            <div class="card-header"><div class="card-title">New Authorization Request</div></div>
+            <div class="card-body">
+              <div class="row2">
+                <div class="fld"><label>Patient Name</label><input id="pan" placeholder="Priya Sharma"></div>
+                <div class="fld"><label>Date of Birth</label><input id="pad" type="date"></div>
+              </div>
+              <div class="row2">
+                <div class="fld"><label>Insurance Provider</label><input id="pai" placeholder="Star Health Insurance"></div>
+                <div class="fld"><label>Member / Policy ID</label><input id="pam" placeholder="STAR-987654321"></div>
+              </div>
+              <div class="row2">
+                <div class="fld"><label>Procedure Code</label><input id="pac" placeholder="87430"></div>
+                <div class="fld"><label>Procedure Description</label><input id="pap" placeholder="Strep antigen rapid test"></div>
+              </div>
+              <div class="fld"><label>Diagnosis Codes (comma-separated)</label><input id="padc" placeholder="J02.0, Z23"></div>
+              <div class="fld"><label>Clinical Rationale / Medical Necessity</label><textarea id="par" rows="5" placeholder="Describe the medical necessity and clinical evidence supporting this request…"></textarea></div>
+              <button class="btn btn-primary btn-w" onclick="initPA()">📝 Generate Authorization Letter</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Generated Letter</div><div class="card-subtitle">Ready to submit to insurance provider</div></div></div>
+            <div class="card-body" id="pa-out">
+              <div class="empty-state"><div class="ei">📝</div><p>Fill in the request details to generate<br>a formal AI-written authorization letter</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div id="pnl-admin" class="pnl">
+        <div class="page-header">
+          <div><div class="page-h1">Admin Portal</div><div class="page-desc">Platform analytics and staff management</div></div>
+          <button class="btn btn-secondary btn-sm" onclick="loadAdmin()">↻ Refresh</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Notes Generated</div><div class="stat-row"><div class="stat-value" id="adm-n">—</div><div class="stat-icon blue">🧠</div></div></div>
+          <div class="stat-card"><div class="stat-label">Approval Rate</div><div class="stat-row"><div class="stat-value" id="adm-a">—</div><div class="stat-icon green">✅</div></div></div>
+          <div class="stat-card"><div class="stat-label">Active Physicians</div><div class="stat-row"><div class="stat-value" id="adm-d">—</div><div class="stat-icon teal">🩺</div></div></div>
+          <div class="stat-card"><div class="stat-label">Total Encounters</div><div class="stat-row"><div class="stat-value" id="adm-e">—</div><div class="stat-icon amber">🗂</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Staff Accounts</div><div class="card-subtitle">All registered users on the platform</div></div></div>
+          <div class="card-body p0 tbl-wrap" id="adm-users"><div class="loading-state"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>'use strict';
+const S={token:null,user:null,patients:[],encounters:[]};
+
+function toIST(d){
+  if(!d)return'—';
+  return new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
+}
+function toISTDate(d){
+  if(!d)return'—';
+  const s=String(d);
+  return new Date(s.includes('T')?s:s+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+async function api(method,path,body){
+  const opts={method,headers:{'Content-Type':'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{})}};
+  if(body!==undefined)opts.body=JSON.stringify(body);
+  const r=await fetch(path,opts);
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.detail||'HTTP '+r.status)}
+  return r.json();
+}
+
+function toast(msg,type='info'){
+  const c=document.getElementById('toast-container');
+  const el=document.createElement('div');el.className='toast '+type;
+  el.innerHTML=`<span style="font-size:16px;flex-shrink:0">${type==='ok'?'✅':type==='err'?'❌':'ℹ️'}</span><span class="toast-text">${esc(msg)}</span>`;
+  c.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s'},3500);
+  setTimeout(()=>el.remove(),3800);
+}
+
+function set(id,h){const el=document.getElementById(id);if(el)el.innerHTML=h}
+function get(id){return document.getElementById(id)}
+function val(id){const el=get(id);return el?el.value.trim():''}
+
+function badge(s){
+  const m={pending:'pending',review:'review',approved:'approved',failed:'failed',completed:'completed',finalized:'finalized',scheduled:'scheduled'};
+  return`<span class="badge badge-${m[s]||'review'}">${s}</span>`;
+}
+function patName(encId){
+  const enc=S.encounters.find(e=>e.id===encId);if(!enc)return'<span class="text-muted">—</span>';
+  const p=S.patients.find(p=>p.id===enc.patient_id);
+  return p?esc(p.first_name+' '+p.last_name):'<span class="text-muted">Unknown</span>';
+}
+function codeHTML(icd,cpt){
+  let h='';
+  if(icd&&icd.length){h+=`<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:10px">ICD-10 Diagnosis Codes</div><div class="code-grid" style="margin-bottom:18px">${icd.map(c=>`<div class="code-chip icd"><span class="chip-code">${esc(c.code)}</span><span class="chip-desc">${esc(c.description)}</span></div>`).join('')}</div>`}
+  if(cpt&&cpt.length){h+=`<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:10px">CPT Procedure Codes</div><div class="code-grid">${cpt.map(c=>`<div class="code-chip cpt"><span class="chip-code">${esc(c.code)}</span><span class="chip-desc">${esc(c.description)}</span></div>`).join('')}</div>`}
+  return h||'<div class="empty-state"><div class="ei">🔬</div><p>No coding suggestions yet.<br><strong>Generate a SOAP note first.</strong></p></div>';
+}
+
+function ql(e,p){get('le').value=e;get('lp').value=p;doLogin()}
+
+async function doLogin(){
+  const btn=get('lbtn');btn.disabled=true;btn.textContent='Signing in…';
+  try{
+    const r=await api('POST','/auth/login',{email:get('le').value.trim(),password:get('lp').value});
+    S.token=r.access_token;S.user=r.user;
+    const full=r.user.first_name+' '+r.user.last_name;
+    get('uname').textContent=full;get('urole').textContent=r.user.role;
+    get('uav').textContent=r.user.first_name[0].toUpperCase();
+    get('sfu-name').textContent=full;get('sfu-role').textContent=r.user.role;
+    get('sfu-av').textContent=r.user.first_name[0].toUpperCase();
+    if(r.user.role==='admin')document.querySelectorAll('.adm-only').forEach(el=>el.style.display='');
+    get('login-screen').style.display='none';get('app').classList.add('on');
+    toast('Welcome back, '+r.user.first_name,'ok');
+    await Promise.all([loadDash(),loadPatients(),loadEncs()]);
+  }catch(e){toast(e.message,'err')}
+  finally{btn.disabled=false;btn.textContent='Sign In to Vaidya →'}
+}
+function doLogout(){
+  S.token=null;S.user=null;
+  get('app').classList.remove('on');get('login-screen').style.display='flex';
+  get('le').value='';get('lp').value='';
+}
+
+function show(name,title,el){
+  document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  get('pnl-'+name).classList.add('active');if(el)el.classList.add('active');
+  get('topbar-page').textContent=title;
+  if(name==='notes'){loadNotes();refreshDDs()}
+  if(name==='coding'||name==='discharge'){refreshDDs()}
+  if(name==='admin'){loadAdmin()}
+  if(name==='patients'){loadPatients()}
+}
+
+async function loadDash(){
+  try{
+    const d=await api('GET','/doctor/dashboard/overview');
+    get('dsp').textContent=d.stats.total_patients??'0';
+    get('dse').textContent=d.stats.recent_encounters??'0';
+    get('dsn').textContent=d.stats.total_notes??'0';
+    get('dsa').textContent=(d.stats.approval_rate??'0')+'%';
+    const ns=d.recent_notes||[];
+    if(!ns.length){set('dash-notes','<div class="empty-state"><div class="ei">📋</div><p>No notes yet.<br><strong>Go to SOAP Notes to generate your first note.</strong></p></div>');return}
+    set('dash-notes',`<table><thead><tr><th>Patient</th><th>Note ID</th><th>Status</th><th>Type</th><th>Created (IST)</th></tr></thead><tbody>${ns.map(n=>`<tr>
+      <td class="text-bold">${patName(n.encounter_id)}</td>
+      <td class="td-mono">${n.id.slice(0,8)}…</td>
+      <td>${badge(n.status)}</td>
+      <td class="td-muted">${n.input_type}</td>
+      <td class="td-muted">${toIST(n.created_at)}</td>
+    </tr>`).join('')}</tbody></table>`);
+  }catch(e){toast('Dashboard: '+e.message,'err')}
+}
+
+async function loadPatients(){
+  try{S.patients=await api('GET','/patients/')||[];renderPats()}
+  catch(e){toast('Patients: '+e.message,'err')}
+}
+function renderPats(){
+  const n=S.patients.length;
+  const el=get('pat-count');if(el)el.textContent=n+' patient'+(n===1?'':'s')+' registered';
+  if(!n){set('pat-list','<div class="empty-state"><div class="ei">👤</div><p>No patients registered yet.</p></div>');return}
+  set('pat-list',`<table><thead><tr><th>Name</th><th>MRN</th><th>Gender</th><th>Date of Birth</th><th>Registered (IST)</th><th></th></tr></thead><tbody>${
+    S.patients.map(p=>`<tr>
+      <td class="text-bold">${esc(p.first_name+' '+p.last_name)}</td>
+      <td class="td-mono">${esc(p.mrn)}</td>
+      <td style="text-transform:capitalize;color:var(--text-muted)">${esc(p.gender)}</td>
+      <td class="td-muted">${toISTDate(p.date_of_birth)}</td>
+      <td class="td-muted">${toIST(p.created_at)}</td>
+      <td><button class="btn btn-secondary btn-sm" onclick="goNote('${p.id}','${esc(p.first_name+' '+p.last_name)}')">+ Encounter →</button></td>
+    </tr>`).join('')
+  }</tbody></table>`);
+  refreshDDs();
+}
+async function createPatient(){
+  if(!val('pd')){toast('Date of birth is required','err');return}
+  if(!val('pf')||!val('pl')){toast('First and last name are required','err');return}
+  try{
+    const p=await api('POST','/patients/',{mrn:val('pm')||'MRN-'+Date.now().toString().slice(-5),first_name:val('pf'),last_name:val('pl'),gender:val('pg'),date_of_birth:val('pd'),phone:val('pph')||null,email:val('pe')||null});
+    S.patients.push(p);renderPats();
+    toast(p.first_name+' '+p.last_name+' registered','ok');
+  }catch(e){toast(e.message,'err')}
+}
+function goNote(pid,name){
+  show('notes','SOAP Notes',document.querySelector('[data-p="notes"]'));
+  setTimeout(()=>{get('epat').value=pid;toast('Patient selected — create an encounter below','info')},100);
+}
+
+async function loadEncs(){
+  try{S.encounters=await api('GET','/encounters/')||[];refreshDDs()}catch(e){}
+}
+function refreshDDs(){
+  const encOpts=S.encounters.map(e=>{
+    const p=S.patients.find(x=>x.id===e.patient_id);
+    const lbl=p?`${p.first_name} ${p.last_name} — ${e.encounter_type} (${e.id.slice(0,6)}…)`:`Encounter ${e.id.slice(0,8)}…`;
+    return`<option value="${e.id}">${lbl}</option>`;
+  }).join('');
+  const empty='<option value="">— Select encounter —</option>';
+  ['nenc','cenc','denc'].forEach(id=>{const el=get(id);if(el)el.innerHTML=empty+encOpts});
+  const po=S.patients.map(p=>`<option value="${p.id}">${esc(p.first_name+' '+p.last_name)}</option>`).join('');
+  const ep=get('epat');if(ep)ep.innerHTML='<option value="">— Select patient —</option>'+po;
+}
+async function quickEnc(){
+  const pid=val('epat');if(!pid){toast('Select a patient first','err');return}
+  try{
+    const e=await api('POST','/encounters/',{patient_id:pid,encounter_type:val('etype')});
+    S.encounters.push(e);refreshDDs();get('nenc').value=e.id;
+    const p=S.patients.find(x=>x.id===pid);
+    toast('Encounter created for '+(p?p.first_name:'patient')+'. Select it above to generate a note.','ok');
+  }catch(e){toast(e.message,'err')}
+}
+
+async function loadNotes(){
+  try{
+    const d=await api('GET','/doctor/notes/');const ns=d.data||[];
+    const nc=get('notes-count');if(nc)nc.textContent=ns.length+' note'+(ns.length===1?'':'s');
+    if(!ns.length){set('notes-list','<div class="empty-state"><div class="ei">🧠</div><p>No notes yet.</p></div>');return}
+    set('notes-list',`<table><thead><tr><th>Patient</th><th>Note ID</th><th>Status</th><th>Subjective preview</th><th>Created (IST)</th><th></th></tr></thead><tbody>${ns.map(n=>`<tr>
+      <td class="text-bold">${patName(n.encounter_id)}</td>
+      <td class="td-mono">${n.id.slice(0,8)}…</td>
+      <td>${badge(n.status)}</td>
+      <td class="truncate td-muted" style="max-width:240px">${esc((n.soap_subjective||'Processing…').slice(0,90))}</td>
+      <td class="td-muted">${toIST(n.created_at)}</td>
+      <td>${n.status==='review'?`<button class="btn btn-secondary btn-sm" onclick="approveNote('${n.id}',this)">✓ Approve</button>`:''}${n.status==='approved'?`<span class="badge badge-approved">✓ Approved</span>`:''}</td>
+    </tr>`).join('')}</tbody></table>`);
+  }catch(e){toast('Notes: '+e.message,'err')}
+}
+async function createNote(){
+  const encId=val('nenc'),text=val('ntxt');
+  if(!encId){toast('Please select an encounter','err');return}
+  if(text.length<20){toast('Please enter a meaningful clinical description','err');return}
+  const btn=get('nsub');btn.disabled=true;btn.textContent='⏳ AI generating…';
+  set('note-status-badge','');
+  set('soap-out',`<div class="loading-state"><div class="spinner"></div><div class="loading-msg">Analysing clinical narrative and generating structured SOAP…<strong>AI processing · approx. 10–15 seconds</strong></div></div>`);
+  get('code-inline-card').style.display='none';
+  try{
+    const note=await api('POST','/doctor/notes/',{encounter_id:encId,input_type:'text',text_content:text});
+    get('note-status-badge').innerHTML=badge(note.status);
+    if(note.status==='failed'||!note.soap_subjective){
+      set('soap-out','<div class="empty-state"><div class="ei">❌</div><p><strong>AI generation failed.</strong><br>Verify your OpenAI API key in .env</p></div>');
+      toast('SOAP generation failed','err');return;
+    }
+    set('soap-out',`
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+        <div class="note-meta"><span class="td-mono">ID: ${note.id.slice(0,8)}…</span><span class="separator">·</span><span>${toIST(note.created_at)}</span></div>
+        <button class="btn btn-secondary btn-sm" onclick="approveNote('${note.id}',this)">✓ Approve Note</button>
+      </div>
+      <div class="soap-grid">
+        <div class="soap-card S"><div class="soap-card-label">S — Subjective</div><p>${esc(note.soap_subjective||'—')}</p></div>
+        <div class="soap-card O"><div class="soap-card-label">O — Objective</div><p>${esc(note.soap_objective||'—')}</p></div>
+        <div class="soap-card A"><div class="soap-card-label">A — Assessment</div><p>${esc(note.soap_assessment||'—')}</p></div>
+        <div class="soap-card P"><div class="soap-card-label">P — Plan</div><p>${esc(note.soap_plan||'—')}</p></div>
+      </div>`);
+    toast('SOAP note generated successfully','ok');
+    await loadCodes(encId);loadNotes();loadDash();
+  }catch(e){
+    set('soap-out',`<div class="empty-state"><div class="ei">❌</div><p>${esc(e.message)}</p></div>`);
+    toast(e.message,'err');
+  }finally{btn.disabled=false;btn.textContent='🧠 Generate SOAP Note with AI'}
+}
+async function approveNote(id,btn){
+  try{
+    await api('PATCH',`/doctor/notes/${id}/approve`);
+    toast('Note approved and signed','ok');
+    if(btn){btn.textContent='✓ Approved';btn.disabled=true;btn.className='badge badge-approved'}
+    loadNotes();loadDash();
+  }catch(e){toast(e.message,'err')}
+}
+
+async function loadCodes(encId){
+  try{
+    const d=await api('GET',`/doctor/codings/${encId}`);
+    const icd=d.icd_codes||[],cpt=d.cpt_codes||[];
+    if(!icd.length&&!cpt.length){get('code-inline-card').style.display='none';return}
+    get('code-inline-card').style.display='';set('code-inline-out',codeHTML(icd,cpt));
+  }catch(e){}
+}
+async function lookupCode(){
+  const encId=val('cenc');if(!encId)return;
+  set('code-out','<div class="loading-state"><div class="spinner"></div></div>');
+  try{const d=await api('GET',`/doctor/codings/${encId}`);set('code-out',codeHTML(d.icd_codes||[],d.cpt_codes||[]))}
+  catch(e){set('code-out',`<div class="empty-state"><p>${esc(e.message)}</p></div>`)}
+}
+async function lookupCodeById(){
+  const encId=val('cid');if(!encId){toast('Enter an encounter ID','err');return}
+  set('code-out','<div class="loading-state"><div class="spinner"></div></div>');
+  try{const d=await api('GET',`/doctor/codings/${encId}`);set('code-out',codeHTML(d.icd_codes||[],d.cpt_codes||[]))}
+  catch(e){set('code-out',`<div class="empty-state"><p>${esc(e.message)}</p></div>`)}
+}
+async function lookupCodeAny(){
+  const encId=val('cenc')||val('cid');
+  if(!encId){toast('Select an encounter or enter an encounter ID','err');return}
+  set('code-out','<div class="loading-state"><div class="spinner"></div></div>');
+  try{const d=await api('GET',`/doctor/codings/${encId}`);set('code-out',codeHTML(d.icd_codes||[],d.cpt_codes||[]))}
+  catch(e){set('code-out',`<div class="empty-state"><p>${esc(e.message)}</p></div>`)}
+}
+
+async function genDischarge(){
+  const encId=val('denc');if(!encId){toast('Select an encounter','err');return}
+  set('dis-out','<div class="loading-state"><div class="spinner"></div><div class="loading-msg">Generating AI discharge summary…<strong>Drawing from SOAP notes · approx. 10–15 seconds</strong></div></div>');
+  try{
+    const res=await api('POST','/doctor/discharge/generate',{encounter_id:encId});
+    const d=await api('GET',`/doctor/discharge/${res.id}`);
+    set('dis-out',`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+        ${badge('completed')}<button class="btn btn-secondary btn-sm" onclick="finalizeD('${d.id}',this)">Finalise &amp; Sign</button>
+      </div>
+      <div class="info-grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="info-item"><label>Admission Date</label><span>${d.admission_date?toIST(d.admission_date):'—'}</span></div>
+        <div class="info-item"><label>Discharge Date</label><span>${d.discharge_date?toIST(d.discharge_date):'—'}</span></div>
+        <div class="info-item"><label>Condition on Discharge</label><span>${esc(d.discharge_condition||'—')}</span></div>
+        <div class="info-item"><label>Disposition</label><span>${esc(d.discharge_disposition||'—')}</span></div>
+      </div>
+      ${d.chief_complaint?`<span class="section-lbl">Chief Complaint</span><p class="section-text">${esc(d.chief_complaint)}</p>`:''}
+      ${d.hospital_course?`<span class="section-lbl">Hospital Course</span><p class="section-text">${esc(d.hospital_course)}</p>`:''}
+      ${d.discharge_diagnosis?`<span class="section-lbl">Discharge Diagnosis</span><p class="section-text">${esc(d.discharge_diagnosis)}</p>`:''}
+      ${d.discharge_instructions?`<span class="section-lbl">Patient Instructions</span><p class="section-text">${esc(d.discharge_instructions)}</p>`:''}
+    `);
+    toast('Discharge summary generated','ok');
+  }catch(e){set('dis-out',`<div class="empty-state"><p>${esc(e.message)}</p></div>`);toast(e.message,'err')}
+}
+async function finalizeD(id,btn){
+  try{await api('POST',`/doctor/discharge/${id}/finalize`);toast('Discharge summary finalised','ok');if(btn){btn.textContent='✓ Finalised';btn.disabled=true}}catch(e){toast(e.message,'err')}
+}
+
+async function initPA(){
+  if(!val('pan')||!val('pai')||!val('pac')){toast('Patient name, insurer and procedure code are required','err');return}
+  const diag=val('padc').split(',').map(s=>s.trim()).filter(Boolean);
+  set('pa-out','<div class="loading-state"><div class="spinner"></div><div class="loading-msg">Drafting the authorization letter…<strong>Crafting a formal clinical letter · approx. 10–15 seconds</strong></div></div>');
+  try{
+    const res=await api('POST','/doctor/prior-auth/initiate',{patient_name:val('pan'),patient_dob:val('pad'),insurance_provider:val('pai'),insurance_member_id:val('pam'),procedure_code:val('pac'),procedure_description:val('pap'),diagnosis_codes:diag,clinical_rationale:val('par')});
+    const d=await api('GET',`/doctor/prior-auth/${res.id}`);
+    set('pa-out',`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+        ${badge('completed')}<button class="btn btn-secondary btn-sm" onclick="finalizePA('${d.id}',this)">Finalise</button>
+      </div>
+      <div class="info-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+        <div class="info-item"><label>Patient</label><span>${esc(d.patient_name)}</span></div>
+        <div class="info-item"><label>Insurance</label><span>${esc(d.insurance_provider)}</span></div>
+        <div class="info-item"><label>Procedure</label><span>${esc(d.procedure_code)}</span></div>
+      </div>
+      <span class="section-lbl" style="margin-top:0">Generated Authorization Letter</span>
+      <div class="letter-body">${esc(d.generated_letter||'Letter not available')}</div>
+    `);
+    toast('Prior authorization letter generated','ok');
+  }catch(e){set('pa-out',`<div class="empty-state"><p>${esc(e.message)}</p></div>`);toast(e.message,'err')}
+}
+async function finalizePA(id,btn){
+  try{await api('POST',`/doctor/prior-auth/${id}/finalize`);toast('Prior authorization finalised','ok');if(btn){btn.textContent='✓ Finalised';btn.disabled=true}}catch(e){toast(e.message,'err')}
+}
+
+async function loadAdmin(){
+  try{
+    const [an,ua]=await Promise.all([api('GET','/admin/analytics/overview'),api('GET','/admin/users/')]);
+    get('adm-n').textContent=an.notes.total??'0';
+    get('adm-a').textContent=(an.notes.approval_rate_pct??'0')+'%';
+    get('adm-d').textContent=an.platform.active_doctors??'0';
+    get('adm-e').textContent=an.platform.total_encounters??'0';
+    const us=ua.data||[];
+    if(!us.length){set('adm-users','<div class="empty-state"><p>No users found.</p></div>');return}
+    set('adm-users',`<table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>NPI</th><th>Status</th><th>Joined (IST)</th><th></th></tr></thead><tbody>${us.map(u=>`<tr>
+      <td class="text-bold">${esc(u.first_name+' '+u.last_name)}</td>
+      <td class="td-muted">${esc(u.email)}</td>
+      <td><span class="badge badge-role-${u.role}">${u.role}</span></td>
+      <td class="td-mono">${u.npi_number||'—'}</td>
+      <td>${u.is_active?'<span class="badge badge-approved">Active</span>':'<span class="badge badge-failed">Inactive</span>'}</td>
+      <td class="td-muted">${toIST(u.created_at)}</td>
+      <td>${u.is_active?`<button class="btn btn-danger btn-sm" onclick="deactUser('${u.id}')">Deactivate</button>`:''}</td>
+    </tr>`).join('')}</tbody></table>`);
+  }catch(e){toast('Admin: '+e.message,'err')}
+}
+async function deactUser(id){
+  if(!confirm('This will deactivate the user account. Continue?'))return;
+  try{await api('DELETE',`/admin/users/${id}`);toast('User deactivated','ok');loadAdmin()}catch(e){toast(e.message,'err')}
+}
+
+get('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+</script>
+</body>
+</html>

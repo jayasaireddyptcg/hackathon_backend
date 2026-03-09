@@ -33,7 +33,8 @@ async def create_encounter(
 
 @router.get("/")
 async def list_encounters(
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user)
 ):
 
     return await service.list_encounters(db)
@@ -42,7 +43,8 @@ async def list_encounters(
 @router.get("/{encounter_id}", response_model=EncounterResponse)
 async def get_encounter(
     encounter_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user)
 ):
 
     encounter = await service.get_encounter(db, encounter_id)

@@ -1,3 +1,4 @@
+from typing import Literal
 from pydantic import BaseModel
 
 
@@ -16,4 +17,4 @@ class RegisterRequest(BaseModel):
     password: str
     first_name: str
     last_name: str
-    role: str = "doctor"
+    role: Literal["doctor", "nurse", "biller"] = "doctor"

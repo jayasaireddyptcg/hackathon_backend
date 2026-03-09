@@ -18,9 +18,12 @@ async def get_codings(
 ):
     """Get coding suggestions for an encounter"""
     
-    # First get the note for this encounter
+    # Get the most recent note for this encounter
     note_result = await db.execute(
-        select(Note).where(Note.encounter_id == encounter_id)
+        select(Note)
+        .where(Note.encounter_id == encounter_id)
+        .order_by(Note.created_at.desc())
+        .limit(1)
     )
     note = note_result.scalar_one_or_none()
     

@@ -69,7 +69,8 @@ async def create_note(
 @router.get("/{note_id}", response_model=NoteResponse)
 async def get_note(
     note_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user)
 ):
 
     note = await service.get_note(db, note_id)
@@ -82,7 +83,8 @@ async def get_note(
 @router.patch("/{note_id}/approve")
 async def approve_note(
     note_id: str,
-    db: AsyncSession = Depends(get_db)
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user)
 ):
 
     note = await service.get_note(db, note_id)

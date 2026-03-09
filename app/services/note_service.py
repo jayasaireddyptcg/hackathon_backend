@@ -3,7 +3,6 @@ import uuid
 from app.models.note import Note
 from app.repositories.note_repo import NoteRepository
 from app.jobs.soap_job import SOAPJob
-from app.workers.tasks import generate_soap
 
 class NoteService:
 

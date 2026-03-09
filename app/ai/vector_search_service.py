@@ -8,13 +8,13 @@ class VectorSearchService:
         self.embedder = EmbeddingService()
 
     async def search(self, query: str):
-
-        embedding = await self.embedder.embed(query)
-
-        result = index.query(
-            vector=embedding,
-            top_k=5,
-            include_metadata=True
-        )
-
-        return result["matches"]
+        try:
+            embedding = await self.embedder.embed(query)
+            result = index.query(
+                vector=embedding,
+                top_k=5,
+                include_metadata=True
+            )
+            return result["matches"]
+        except Exception:
+            return []
