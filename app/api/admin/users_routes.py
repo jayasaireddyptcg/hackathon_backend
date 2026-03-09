@@ -100,7 +100,7 @@ async def update_user(
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
 
-    allowed = ["first_name", "last_name", "role", "npi_number", "is_active", "specialty"]
+    allowed = ["first_name", "last_name", "role", "npi_number", "is_active"]
     for field in allowed:
         if field in payload:
             setattr(user, field, payload[field])

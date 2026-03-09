@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime
 
 from app.models.encounter import Encounter
 from app.repositories.encounter_repo import EncounterRepository
@@ -26,7 +26,7 @@ class EncounterService:
             doctor_id=doctor_id,
             encounter_type=payload.encounter_type,
             status="scheduled",
-            started_at=datetime.now(timezone.utc)
+            started_at=datetime.utcnow()
         )
 
         return await self.repo.create(db, encounter)

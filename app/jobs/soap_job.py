@@ -1,8 +1,17 @@
 import json
+import re
 
 from app.ai.ai_service import AIService
 from app.repositories.note_repo import NoteRepository
 from app.jobs.coding_job import CodingJob
+
+
+def extract_json(text):
+    text = text.strip()
+    match = re.search(r'```(?:json)?\s*([\s\S]*?)\s*```', text)
+    if match:
+        text = match.group(1)
+    return json.loads(text)
 
 
 class SOAPJob:
@@ -19,19 +28,29 @@ class SOAPJob:
             # 1️⃣ Generate SOAP
             soap = await self.ai.generate_soap(note.text_content)
 
-            data = json.loads(soap)
+            data = extract_json(soap)
 
-            note.soap_subjective = data.get("subjective")
-            note.soap_objective = data.get("objective")
-            note.soap_assessment = data.get("assessment")
-            note.soap_plan = data.get("plan")
+            def to_str(v):
+                if v is None:
+                    return None
+                if isinstance(v, (dict, list)):
+                    return json.dumps(v, indent=2)
+                return str(v)
+
+            note.soap_subjective = to_str(data.get("subjective"))
+            note.soap_objective = to_str(data.get("objective"))
+            note.soap_assessment = to_str(data.get("assessment"))
+            note.soap_plan = to_str(data.get("plan"))
 
             note.status = "review"
 
             await db.commit()
 
             # 2️⃣ Trigger coding job after SOAP success
-            await self.coding_job.run(db, note)
+            try:
+                await self.coding_job.run(db, note)
+            except Exception:
+                pass
 
         except Exception as e:
 

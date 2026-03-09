@@ -25,7 +25,8 @@ class CodingService:
 
         {soap_note}
 
-        Suggest ICD10 and CPT codes.
+        Return ONLY valid JSON (no extra text, no markdown) in this exact format:
+        {{"icd10": [{{"code": "X00.0", "description": "Description"}}], "cpt": [{{"code": "00000", "description": "Description"}}]}}
         """
 
         response = client.chat.completions.create(

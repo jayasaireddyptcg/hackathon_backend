@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 from app.core.config import settings
 from app.api.auth.routes import router as auth_router
 from app.api.doctor.patients_routes import router as patient_router
@@ -28,7 +29,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
-app.include_router(patient_router, prefix="/patients", tags=["patients"])
+app.include_router(patient_router)
 app.include_router(encounter_router)
 app.include_router(note_router)
 app.include_router(coding_router)
@@ -42,3 +43,8 @@ app.include_router(admin_analytics_router)
 @app.get("/")
 def health_check():
     return {"status": "ok"}
+
+@app.get("/demo", include_in_schema=False)
+def demo_page():
+    with open("static/demo.html", "r", encoding="utf-8") as f:
+        return HTMLResponse(content=f.read())

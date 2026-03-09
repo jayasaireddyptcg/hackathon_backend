@@ -1,4 +1,4 @@
-# MedAI Backend — Clinical Documentation Platform
+# VidyaAI Backend — Clinical Documentation Platform
 
 > AI-assisted clinical documentation and workflow system that automates SOAP notes, ICD/CPT coding, discharge summaries, and prior authorization letters for healthcare providers.
 
@@ -35,7 +35,7 @@
 
 ## Overview
 
-MedAI Backend is a Node.js/Express REST API that powers an AI-assisted clinical documentation platform. It reduces the time doctors spend on paperwork (historically 30–50% of their day) by automating:
+VidyaAI Backend is a Node.js/Express REST API that powers an AI-assisted clinical documentation platform. It reduces the time doctors spend on paperwork (historically 30–50% of their day) by automating:
 
 - **SOAP clinical notes** — via speech-to-text (AWS Transcribe Medical) and AI summarization (AWS Bedrock / Claude)
 - **ICD-10 / CPT coding** — AI suggestions with RAG-augmented medical code retrieval (OpenSearch)
@@ -101,7 +101,7 @@ PATCH /doctor/notes/:id/approve
 ## Project Structure
 
 ```
-medai-backend/
+VidyaAI-backend/
 ├── src/
 │   ├── index.js                    # Server bootstrap
 │   ├── app.js                      # Express setup, routes, middleware
@@ -182,8 +182,8 @@ medai-backend/
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/your-org/medai-backend
-cd medai-backend
+git clone https://github.com/your-org/VidyaAI-backend
+cd VidyaAI-backend
 npm install
 ```
 
@@ -198,7 +198,7 @@ cp .env.example .env
 
 ```bash
 # Create database
-createdb medai_db
+createdb VidyaAI_db
 
 # Tables are auto-synced in development via Sequelize
 # In production, use proper migrations
@@ -823,4 +823,4 @@ Tests use Jest + Supertest. All AWS services and the database are mocked in test
 
 ---
 
-*MedAI Backend — Built to reduce physician burnout through thoughtful AI automation.*
+*VidyaAI Backend — Built to reduce physician burnout through thoughtful AI automation.*
